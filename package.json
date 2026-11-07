@@ -1,5 +1,5 @@
 {
-  "name": "@uilo/ui-link",
+  "name": "@uilo/kit-link",
   "version": "0.1.0",
   "description": "Uilo base-vue 链接组件",
   "type": "module",
@@ -27,17 +27,23 @@
     "test:coverage": "vitest run --coverage --coverage.reportsDirectory=coverage --coverage.reporter=json-summary --coverage.reporter=text",
     "format:check": "prettier --check .",
     "prepare": "simple-git-hooks",
-    "test:rules": "node scripts/rules-check.mjs",
+    "test:rules": "uilo-rules check",
     "ci": "node scripts/ci.mjs",
     "dev": "vite build --watch",
-    "test:watch": "vitest --environment jsdom"
+    "test:watch": "vitest --environment jsdom",
+    "docs:gen": "uilo-docs --root . --standalone && prettier --write README.md README.en.md",
+    "test:e2e": "playwright test"
   },
   "peerDependencies": {
     "vue": "^3.5.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.49.1",
     "@uilo/cli-config": "^0.1.0",
+    "@uilo/cli-docs": "^0.1.0",
+    "@uilo/cli-rules": "^0.1.0",
     "@uilo/lint-config": "^0.1.0",
+    "@uilo/test-utils": "^0.1.0",
     "@vitejs/plugin-vue": "^5.2.1",
     "@vitest/coverage-v8": "^2.1.8",
     "@vue/test-utils": "^2.4.6",

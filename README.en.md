@@ -11,20 +11,20 @@ Text link for internal and external navigation.
 ## Install
 
 ```bash
-pnpm add @uilo/ui-link
+pnpm add @uilo/kit-link
 ```
 
 Import styles：
 
 ```ts
-import '@uilo/ui-link/style.css';
+import '@uilo/kit-link/style.css';
 ```
 
 ## Usage
 
 ```vue
 <script setup lang="ts">
-import { ULink } from '@uilo/ui-link';
+import { ULink } from '@uilo/kit-link';
 </script>
 
 <template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ULink } from '@uilo/ui-link';
+import { ULink } from '@uilo/kit-link';
 </script>
 
 <template>

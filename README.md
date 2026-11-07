@@ -11,20 +11,20 @@
 ## 安装
 
 ```bash
-pnpm add @uilo/ui-link
+pnpm add @uilo/kit-link
 ```
 
 按需引入样式：
 
 ```ts
-import '@uilo/ui-link/style.css';
+import '@uilo/kit-link/style.css';
 ```
 
 ## 使用
 
 ```vue
 <script setup lang="ts">
-import { ULink } from '@uilo/ui-link';
+import { ULink } from '@uilo/kit-link';
 </script>
 
 <template>

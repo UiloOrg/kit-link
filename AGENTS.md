@@ -1,13 +1,13 @@
-# @uilo/ui-link — 组件子项目规则
+# @uilo/kit-link — 组件子项目规则
 
 > 共用规则：`docs/agents/AGENTS.md`；前端共享规则：`docs/agents/frontend/`。
 > 本文件只写本组件的定位、命令与差异，不复制通用规则。
 
 ## 定位
 
-- 包名：`@uilo/ui-link`
+- 包名：`@uilo/kit-link`
 - 组件：`ULink`，分类：`basic`
-- 文档：父级 `packages/ui/docs` 生成，禁止手改生成物。
+- 文档：父级 `packages/kit/docs` 生成，禁止手改生成物。
 
 ## 命令
 
@@ -18,7 +18,7 @@
 
 - 本包不依赖父仓：`pnpm install`、`pnpm build`、`pnpm test`、`pnpm typecheck`、`pnpm lint` 均可单独执行。
 - 依赖从 `https://npm.pkg.github.com` 的 `@uilo` scope 安装；认证走 CI 的 `GITHUB_TOKEN` 或用户级 `~/.npmrc`。
-- 文档由父仓 `packages/ui/docs` 扫描生成，本包不维护 VitePress 站点，也没有 `docs:gen`。
+- 文档由父仓 `packages/kit/docs` 扫描生成，本包不维护 VitePress 站点，也没有 `docs:gen`。
 
 ## 强制
 
