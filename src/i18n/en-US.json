@@ -1,0 +1,12 @@
+{
+  "meta.title": "Link",
+  "meta.description": "Text link for internal and external navigation.",
+  "props.href": "Destination.",
+  "props.target": "Open target.",
+  "props.variant": "Visual hierarchy.",
+  "props.underline": "Whether underlined.",
+  "props.disabled": "Whether disabled.",
+  "events.click": "Emitted on click.",
+  "slots.default": "Link text.",
+  "examples.BasicDemo": "Basic usage"
+}
