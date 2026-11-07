@@ -6,7 +6,6 @@
 
 - 分类：基础
 - 起始版本：0.1.0
-- 文档：[link](../../../docs/components/link.md)
 
 ## 安装
 
@@ -36,24 +35,24 @@ import { ULink } from '@uilo/kit-link';
 
 ### 属性
 
-| 属性         | 类型          | 默认值      | 说明             |
-| ------------ | ------------- | ----------- | ---------------- |
-| `href?`      | `string`      | `—`         | 跳转地址。       |
-| `target?`    | `'_self'      | '_blank'`   | `'_self'`        | 打开方式。 |
-| `variant?`   | `LinkVariant` | `'primary'` | 视觉层级。       |
-| `underline?` | `boolean`     | `false`     | 是否显示下划线。 |
-| `disabled?`  | `boolean`     | `false`     | 是否禁用。       |
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `href?` | `string` | `—` | 跳转地址。 |
+| `target?` | `'_self' | '_blank'` | `'_self'` | 打开方式。 |
+| `variant?` | `LinkVariant` | `'primary'` | 视觉层级。 |
+| `underline?` | `boolean` | `false` | 是否显示下划线。 |
+| `disabled?` | `boolean` | `false` | 是否禁用。 |
 
 ### 事件
 
-| 事件    | 参数                  | 说明         |
-| ------- | --------------------- | ------------ |
+| 事件 | 参数 | 说明 |
+| --- | --- | --- |
 | `click` | `[event: MouseEvent]` | 点击时触发。 |
 
 ### 插槽
 
-| 插槽      | 说明       |
-| --------- | ---------- |
+| 插槽 | 说明 |
+| --- | --- |
 | `default` | 链接文本。 |
 
 ## 示例
