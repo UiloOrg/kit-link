@@ -35,25 +35,25 @@ import { ULink } from '@uilo/kit-link';
 
 ### Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `href?` | `string` | `—` | Destination. |
-| `target?` | `'_self' | '_blank'` | `'_self'` | Open target. |
-| `variant?` | `LinkVariant` | `'primary'` | Visual hierarchy. |
-| `underline?` | `boolean` | `false` | Whether underlined. |
-| `disabled?` | `boolean` | `false` | Whether disabled. |
+| Prop         | Type          | Default     | Description         |
+| ------------ | ------------- | ----------- | ------------------- |
+| `href?`      | `string`      | `—`         | Destination.        |
+| `target?`    | `'_self'      | '_blank'`   | `'_self'`           | Open target. |
+| `variant?`   | `LinkVariant` | `'primary'` | Visual hierarchy.   |
+| `underline?` | `boolean`     | `false`     | Whether underlined. |
+| `disabled?`  | `boolean`     | `false`     | Whether disabled.   |
 
 ### Events
 
-| Event | Payload | Description |
-| --- | --- | --- |
+| Event   | Payload               | Description       |
+| ------- | --------------------- | ----------------- |
 | `click` | `[event: MouseEvent]` | Emitted on click. |
 
 ### Slots
 
-| Slot | Description |
-| --- | --- |
-| `default` | Link text. |
+| Slot      | Description |
+| --------- | ----------- |
+| `default` | Link text.  |
 
 ## Examples
 
