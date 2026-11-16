@@ -33,7 +33,7 @@ const onClick = (event: MouseEvent): void => {
     :target="target"
     :rel="target === '_blank' ? 'noopener noreferrer' : undefined"
     :class="classes"
-    :aria-disabled="disabled || undefined"
+    v-bind="disabled ? { 'aria-disabled': 'true' } : {}"
     @click="onClick"
   >
     <span v-if="$slots.icon" class="u-link__icon"><slot name="icon" /></span>
