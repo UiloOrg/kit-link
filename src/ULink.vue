@@ -36,12 +36,17 @@ const onClick = (event: MouseEvent): void => {
     :aria-disabled="disabled || undefined"
     @click="onClick"
   >
+    <span v-if="$slots.icon" class="u-link__icon"><slot name="icon" /></span>
     <slot />
+    <span v-if="$slots['icon-right']" class="u-link__icon"><slot name="icon-right" /></span>
   </a>
 </template>
 
 <style scoped>
 .u-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uilo-space-1);
   color: var(--uilo-color-action-primary);
   text-decoration: none;
   cursor: pointer;
@@ -53,6 +58,11 @@ const onClick = (event: MouseEvent): void => {
 
 .u-link.is-underline {
   text-decoration: underline;
+}
+
+.u-link__icon {
+  display: inline-flex;
+  align-items: center;
 }
 
 .u-link--muted {

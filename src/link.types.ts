@@ -37,4 +37,8 @@ export interface Emits {
 export interface Slots {
   /** 链接文本。 */
   default: () => unknown;
+  /** 左侧图标。 */
+  icon: () => unknown;
+  /** 右侧图标。 */
+  'icon-right': () => unknown;
 }

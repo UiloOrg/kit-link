@@ -16,4 +16,17 @@ describe('ULink', () => {
     await wrapper.trigger('click');
     expect(wrapper.emitted('click')).toBeUndefined();
   });
+
+  it('渲染左右图标插槽', () => {
+    const wrapper = mount(ULink, {
+      props: { href: '#' },
+      slots: {
+        default: '文档',
+        icon: '<span class="left-icon">+</span>',
+        'icon-right': '<span class="right-icon">↗</span>',
+      },
+    });
+    expect(wrapper.findAll('.u-link__icon')).toHaveLength(2);
+    expect(wrapper.text()).toContain('文档');
+  });
 });
