@@ -21,6 +21,11 @@ export interface Props {
    */
   underline?: boolean;
   /**
+   * 链接的 rel 属性；不传时 target=_blank 自动使用 noopener noreferrer。
+   * @en Link rel attribute; defaults to noopener noreferrer for _blank.
+   */
+  rel?: string;
+  /**
    * 是否禁用。
    * @default false
    */

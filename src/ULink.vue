@@ -31,7 +31,7 @@ const onClick = (event: MouseEvent): void => {
   <a
     :href="disabled ? undefined : href"
     :target="target"
-    :rel="target === '_blank' ? 'noopener noreferrer' : undefined"
+    :rel="rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined)"
     :class="classes"
     v-bind="disabled ? { 'aria-disabled': 'true' } : {}"
     @click="onClick"
