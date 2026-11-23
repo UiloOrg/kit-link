@@ -8,5 +8,6 @@
   "props.disabled": "Whether disabled.",
   "events.click": "Emitted on click.",
   "slots.default": "Link text.",
-  "examples.BasicDemo": "Basic usage"
+  "examples.BasicDemo": "Basic usage",
+  "examples.FeaturesDemo": "Muted and disabled"
 }

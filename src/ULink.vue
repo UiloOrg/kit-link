@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 
 import type { Emits, Props, Slots } from './link.types';
 
@@ -12,11 +12,14 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<Emits>();
 defineSlots<Slots>();
 
+const linkEl = ref<HTMLAnchorElement | null>(null);
 const classes = computed(() => [
   'u-link',
   `u-link--${props.variant}`,
   { 'is-underline': props.underline, 'is-disabled': props.disabled },
 ]);
+
+const focus = (): void => linkEl.value?.focus();
 
 const onClick = (event: MouseEvent): void => {
   if (props.disabled) {
@@ -25,14 +28,18 @@ const onClick = (event: MouseEvent): void => {
   }
   emit('click', event);
 };
+
+defineExpose({ root: linkEl, focus });
 </script>
 
 <template>
   <a
+    ref="linkEl"
     :href="disabled ? undefined : href"
     :target="target"
     :rel="rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined)"
     :class="classes"
+    :tabindex="disabled ? -1 : undefined"
     v-bind="disabled ? { 'aria-disabled': 'true' } : {}"
     @click="onClick"
   >
@@ -73,10 +80,12 @@ const onClick = (event: MouseEvent): void => {
   color: var(--uilo-color-state-danger);
 }
 
-.u-link.is-disabled {
+.u-link.is-disabled,
+.u-link.is-disabled:hover {
   color: var(--uilo-color-text-disabled);
   cursor: not-allowed;
   text-decoration: none;
+  user-select: none;
 }
 
 .u-link:focus-visible {

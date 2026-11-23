@@ -47,3 +47,11 @@ export interface Slots {
   /** 右侧图标。 */
   'icon-right': () => unknown;
 }
+
+/** 链接暴露。 */
+export interface Expose {
+  /** 根元素。 */
+  root: HTMLAnchorElement | null;
+  /** 聚焦链接。 */
+  focus: () => void;
+}

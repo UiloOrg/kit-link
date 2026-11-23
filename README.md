@@ -2,21 +2,16 @@
 
 > 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
 
-文本链接，支持内部与外部跳转。
+基础锚点链接，支持内部与外部地址；站内路由跳转请使用 URouterLink。
 
 - 分类：基础
 - 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-link](https://github.com/UiloOrg/kit-link)
 
 ## 安装
 
 ```bash
 pnpm add @uilo/kit-link
-```
-
-按需引入样式：
-
-```ts
-import '@uilo/kit-link/style.css';
 ```
 
 ## 使用
@@ -31,17 +26,23 @@ import { ULink } from '@uilo/kit-link';
 </template>
 ```
 
+## 示例
+
+- `BasicDemo.vue`：基础用法
+- `FeaturesDemo.vue`：FeaturesDemo
+
 ## API
 
 ### 属性
 
-| 属性         | 类型          | 默认值      | 说明             |
-| ------------ | ------------- | ----------- | ---------------- |
-| `href?`      | `string`      | `—`         | 跳转地址。       |
-| `target?`    | `'_self'      | '_blank'`   | `'_self'`        | 打开方式。 |
-| `variant?`   | `LinkVariant` | `'primary'` | 视觉层级。       |
-| `underline?` | `boolean`     | `false`     | 是否显示下划线。 |
-| `disabled?`  | `boolean`     | `false`     | 是否禁用。       |
+| 属性         | 类型          | 默认值      | 说明                                                                 |
+| ------------ | ------------- | ----------- | -------------------------------------------------------------------- |
+| `href?`      | `string`      | `—`         | 跳转地址。                                                           |
+| `target?`    | `'_self'      | '_blank'`   | `'_self'`                                                            | 打开方式。 |
+| `variant?`   | `LinkVariant` | `'primary'` | 视觉层级。                                                           |
+| `underline?` | `boolean`     | `false`     | 是否显示下划线。                                                     |
+| `rel?`       | `string`      | `—`         | 链接的 rel 属性；不传时 target=_blank 自动使用 noopener noreferrer。 |
+| `disabled?`  | `boolean`     | `false`     | 是否禁用。                                                           |
 
 ### 事件
 
@@ -51,10 +52,8 @@ import { ULink } from '@uilo/kit-link';
 
 ### 插槽
 
-| 插槽      | 说明       |
-| --------- | ---------- |
-| `default` | 链接文本。 |
-
-## 示例
-
-- `BasicDemo.vue`：基础用法
+| 插槽         | 说明       |
+| ------------ | ---------- |
+| `default`    | 链接文本。 |
+| `icon`       | 左侧图标。 |
+| `icon-right` | 右侧图标。 |

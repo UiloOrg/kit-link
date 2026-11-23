@@ -1,0 +1,47 @@
+<script setup lang="ts">
+import { ULink } from '@uilo/kit-link';
+</script>
+
+<template>
+  <div class="link-features">
+    <section class="demo-item">
+      <h3 class="demo-item__title">Link</h3>
+      <ULink
+        href="https://example.com"
+        target="_blank"
+        rel="noopener"
+        variant="secondary"
+        underline
+      >
+        External link (underlined)
+      </ULink>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Disabled</h3>
+      <ULink href="#link-features" disabled>Disabled link</ULink>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.link-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uilo-space-4);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>

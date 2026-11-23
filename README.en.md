@@ -6,17 +6,12 @@ Text link for internal and external navigation.
 
 - Category：Basic
 - Since：0.1.0
+- Repository：[UiloOrg/kit-link](https://github.com/UiloOrg/kit-link)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-link
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-link/style.css';
 ```
 
 ## Usage
@@ -31,17 +26,23 @@ import { ULink } from '@uilo/kit-link';
 </template>
 ```
 
+## Examples
+
+- `BasicDemo.en-US.vue`: Basic usage
+- `FeaturesDemo.en-US.vue`: Variants and states
+
 ## API
 
 ### Props
 
-| Prop         | Type          | Default     | Description         |
-| ------------ | ------------- | ----------- | ------------------- |
-| `href?`      | `string`      | `—`         | Destination.        |
-| `target?`    | `'_self'      | '_blank'`   | `'_self'`           | Open target. |
-| `variant?`   | `LinkVariant` | `'primary'` | Visual hierarchy.   |
-| `underline?` | `boolean`     | `false`     | Whether underlined. |
-| `disabled?`  | `boolean`     | `false`     | Whether disabled.   |
+| Prop         | Type          | Default     | Description                                                     |
+| ------------ | ------------- | ----------- | --------------------------------------------------------------- |
+| `href?`      | `string`      | `—`         | Destination.                                                    |
+| `target?`    | `'_self'      | '_blank'`   | `'_self'`                                                       | Open target. |
+| `variant?`   | `LinkVariant` | `'primary'` | Visual hierarchy.                                               |
+| `underline?` | `boolean`     | `false`     | Whether underlined.                                             |
+| `rel?`       | `string`      | `—`         | Link rel attribute; defaults to noopener noreferrer for _blank. |
+| `disabled?`  | `boolean`     | `false`     | Whether disabled.                                               |
 
 ### Events
 
@@ -51,10 +52,8 @@ import { ULink } from '@uilo/kit-link';
 
 ### Slots
 
-| Slot      | Description |
-| --------- | ----------- |
-| `default` | Link text.  |
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage
+| Slot         | Description |
+| ------------ | ----------- |
+| `default`    | Link text.  |
+| `icon`       | —           |
+| `icon-right` | —           |
