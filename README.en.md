@@ -1,6 +1,8 @@
 # ULink Link
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-link/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Text link for internal and external navigation.
 
@@ -29,20 +31,20 @@ import { ULink } from '@uilo/kit-link';
 ## Examples
 
 - `BasicDemo.en-US.vue`: Basic usage
-- `FeaturesDemo.en-US.vue`: Variants and states
+- `FeaturesDemo.en-US.vue`: Muted and disabled
 
 ## API
 
 ### Props
 
-| Prop         | Type          | Default     | Description                                                     |
-| ------------ | ------------- | ----------- | --------------------------------------------------------------- |
-| `href?`      | `string`      | `—`         | Destination.                                                    |
-| `target?`    | `'_self'      | '_blank'`   | `'_self'`                                                       | Open target. |
-| `variant?`   | `LinkVariant` | `'primary'` | Visual hierarchy.                                               |
-| `underline?` | `boolean`     | `false`     | Whether underlined.                                             |
-| `rel?`       | `string`      | `—`         | Link rel attribute; defaults to noopener noreferrer for _blank. |
-| `disabled?`  | `boolean`     | `false`     | Whether disabled.                                               |
+| Prop         | Type                  | Default     | Description                                                     |
+| ------------ | --------------------- | ----------- | --------------------------------------------------------------- |
+| `href?`      | `string`              | `—`         | Destination.                                                    |
+| `target?`    | `'_self' \| '_blank'` | `'_self'`   | Open target.                                                    |
+| `variant?`   | `LinkVariant`         | `'primary'` | Visual hierarchy.                                               |
+| `underline?` | `boolean`             | `false`     | Whether underlined.                                             |
+| `rel?`       | `string`              | `—`         | Link rel attribute; defaults to noopener noreferrer for _blank. |
+| `disabled?`  | `boolean`             | `false`     | Whether disabled.                                               |
 
 ### Events
 
@@ -50,10 +52,27 @@ import { ULink } from '@uilo/kit-link';
 | ------- | --------------------- | ----------------- |
 | `click` | `[event: MouseEvent]` | Emitted on click. |
 
+### Exposed API
+
+| Method  | Type                        | Description |
+| ------- | --------------------------- | ----------- |
+| `root`  | `HTMLAnchorElement \| null` | —           |
+| `focus` | `() => void`                | —           |
+
 ### Slots
 
-| Slot         | Description |
-| ------------ | ----------- |
-| `default`    | Link text.  |
-| `icon`       | —           |
-| `icon-right` | —           |
+| Slot         | Payload | Description |
+| ------------ | ------- | ----------- |
+| `default`    | —       | Link text.  |
+| `icon`       | —       | —           |
+| `icon-right` | —       | —           |
+
+### Type definitions
+
+#### `LinkVariant`
+
+链接视觉层级。
+
+```ts
+'primary' | 'muted' | 'danger';
+```
