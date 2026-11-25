@@ -7,8 +7,8 @@ export type LinkVariant = 'primary' | 'muted' | 'danger';
 /** 链接属性。 */
 export interface Props {
   /**
-   * 链接地址；注入 `@uilo/kit-location` 时点击经 Location 导航（外链按策略打开），未注入时保持浏览器原生链接行为。
-   * @en Link URL; clicks navigate through `@uilo/kit-location` when injected (external links follow strategies), otherwise the anchor keeps native browser behavior.
+   * 链接地址；点击统一经 `@uilo/kit-location` 导航（外链按策略打开）；宿主未提供 Location 时使用内置默认配置（等价原生跳转）。
+   * @en Link URL; clicks always navigate through `@uilo/kit-location` (external links follow strategies); a built-in default instance is used when the host provides none.
    */
   href?: string;
   /**
@@ -22,9 +22,9 @@ export interface Props {
    */
   replace?: boolean;
   /**
-   * 打开方式；`_blank` 注入 Location 时经 `location.openExternal`，否则使用 `window.open`。
+   * 打开方式；`_blank` 统一经 `location.openExternal`（默认实例使用 `window.open`）。
    * @default '_self'
-   * @en Open target; `_blank` uses `location.openExternal` when Location is injected, otherwise `window.open`.
+   * @en Open target; `_blank` always goes through `location.openExternal` (the default instance uses `window.open`).
    */
   target?: '_self' | '_blank';
   /**
@@ -117,7 +117,7 @@ export interface Expose {
 </script>
 
 <script setup lang="ts">
-import { LOCATION_KEY, type Location, type LocationLike } from '@uilo/kit-location';
+import { LOCATION_KEY, createLocation, type Location, type LocationLike } from '@uilo/kit-location';
 import { computed, inject, onBeforeUnmount, ref, shallowRef } from 'vue';
 
 const props = withDefaults(defineProps<Props>(), {
@@ -138,7 +138,7 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<Emits>();
 defineSlots<Slots>();
 
-const location = inject(LOCATION_KEY, null);
+const location = inject(LOCATION_KEY, null) ?? createLocation();
 const revision = shallowRef(0);
 const stopLocationWatch = location?.onChange(() => {
   revision.value += 1;

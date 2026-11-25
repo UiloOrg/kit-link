@@ -173,14 +173,14 @@ describe('ULink', () => {
     expect(router.currentRoute.value.path).toBe('/');
   });
 
-  it('无 Location 时 href 保持原生链接行为', async () => {
+  it('未提供 Location 时使用默认实例处理点击', async () => {
     const wrapper = mount(ULink, {
-      props: { href: 'https://example.com/docs' },
-      slots: { default: () => '外部' },
+      props: { href: '#fallback' },
+      slots: { default: () => '回退' },
     });
     const event = new MouseEvent('click', { bubbles: true, cancelable: true });
     wrapper.find('a').element.dispatchEvent(event);
-    expect(event.defaultPrevented).toBe(false);
+    expect(event.defaultPrevented).toBe(true);
     expect(wrapper.emitted('click')).toHaveLength(1);
   });
 
@@ -222,14 +222,12 @@ describe('ULink', () => {
     expect(router.currentRoute.value.path).toBe('/apps');
   });
 
-  it('没有 Location 时 to 退化为普通链接', async () => {
+  it('未提供 Location 时 to 由默认实例解析为相对地址', () => {
     const wrapper = mount(ULink, {
       props: { to: '/apps' },
       slots: { default: () => '回退' },
     });
-    expect(wrapper.attributes('href')).toBeUndefined();
-    await wrapper.trigger('click');
-    expect(wrapper.emitted('click')).toHaveLength(1);
+    expect(wrapper.attributes('href')).toBe('/apps');
   });
 });
 

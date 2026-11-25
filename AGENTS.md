@@ -6,7 +6,7 @@
 ## 定位
 
 - 包名：`@uilo/kit-link`
-- 组件：`ULink`，分类：`basic`
+- 组件：`ULink`，分类：`basic`；是 `@uilo/kit-location` 的配套链接组件，所有点击统一经 Location（宿主未提供时使用内置默认实例）。
 - 文档：父级 `packages/kit/docs` 生成，禁止手改生成物。
 
 ## 命令
