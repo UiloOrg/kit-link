@@ -4,7 +4,7 @@ English | [简体中文](https://github.com/UiloOrg/kit-link/blob/main/README.zh
 
 > Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-Text link for internal and external navigation.
+Link for plain URLs and in-app routes (via kit-location), with active state, navigation guards and custom rendering.
 
 - Category：Basic
 - Since：0.1.0
@@ -32,19 +32,29 @@ import { ULink } from '@uilo/kit-link';
 
 - `BasicDemo.en-US.vue`: Basic usage
 - `FeaturesDemo.en-US.vue`: Muted and disabled
+- `RouterDemo.en-US.vue`: In-app routes
+- `GuardDemo.en-US.vue`: Guard and disabled state
+- `RouterFeaturesDemo.en-US.vue`: Replace, new tab and custom rendering
 
 ## API
 
 ### Props
 
-| Prop         | Type                  | Default     | Description                                                     |
-| ------------ | --------------------- | ----------- | --------------------------------------------------------------- |
-| `href?`      | `string`              | `—`         | Destination.                                                    |
-| `target?`    | `'_self' \| '_blank'` | `'_self'`   | Open target.                                                    |
-| `variant?`   | `LinkVariant`         | `'primary'` | Visual hierarchy.                                               |
-| `underline?` | `boolean`             | `false`     | Whether underlined.                                             |
-| `rel?`       | `string`              | `—`         | Link rel attribute; defaults to noopener noreferrer for _blank. |
-| `disabled?`  | `boolean`             | `false`     | Whether disabled.                                               |
+| Prop                | Type                                                                                                  | Default             | Description                                                     |
+| ------------------- | ----------------------------------------------------------------------------------------------------- | ------------------- | --------------------------------------------------------------- |
+| `href?`             | `string`                                                                                              | `—`                 | Destination.                                                    |
+| `to?`               | `RouteLocationRaw`                                                                                    | `—`                 | Route target; navigates through kit-location.                   |
+| `replace?`          | `boolean`                                                                                             | `false`             | Use replace instead of push.                                    |
+| `target?`           | `'_self' \| '_blank'`                                                                                 | `'_self'`           | Open target.                                                    |
+| `variant?`          | `LinkVariant`                                                                                         | `'primary'`         | Visual hierarchy.                                               |
+| `underline?`        | `boolean`                                                                                             | `false`             | Whether underlined.                                             |
+| `rel?`              | `string`                                                                                              | `—`                 | Link rel attribute; defaults to noopener noreferrer for _blank. |
+| `disabled?`         | `boolean`                                                                                             | `false`             | Whether disabled.                                               |
+| `activeClass?`      | `string`                                                                                              | `'is-active'`       | Class applied when the route is active.                         |
+| `exactActiveClass?` | `string`                                                                                              | `'is-exact-active'` | Class applied when the route matches exactly.                   |
+| `ariaCurrentValue?` | `'page' \| 'step' \| 'location' \| 'date' \| 'time' \| 'true' \| 'false'`                             | `'page'`            | aria-current value when the route matches exactly.              |
+| `beforeNavigate?`   | `(     to: RouteLocationRaw \| undefined,     event?: MouseEvent,   ) => boolean \| Promise<boolean>` | `—`                 | Navigation guard; return false to cancel.                       |
+| `custom?`           | `boolean`                                                                                             | `false`             | Renderless mode exposing href and state via slot.               |
 
 ### Events
 
@@ -61,11 +71,12 @@ import { ULink } from '@uilo/kit-link';
 
 ### Slots
 
-| Slot         | Payload | Description |
-| ------------ | ------- | ----------- |
-| `default`    | —       | Link text.  |
-| `icon`       | —       | —           |
-| `icon-right` | —       | —           |
+| Slot         | Payload | Description                                           |
+| ------------ | ------- | ----------------------------------------------------- |
+| `default`    | —       | Link text.                                            |
+| `icon`       | —       | —                                                     |
+| `icon-right` | —       | —                                                     |
+| `custom`     | —       | Custom renderer with href, active state and navigate. |
 
 ### Type definitions
 
@@ -76,3 +87,14 @@ import { ULink } from '@uilo/kit-link';
 ```ts
 'primary' | 'muted' | 'danger';
 ```
+
+#### `CustomSlotProps`
+
+自定义渲染插槽参数。
+
+| Field           | Type                                    | Default | Description            |
+| --------------- | --------------------------------------- | ------- | ---------------------- |
+| `href`          | `string \| undefined`                   | `—`     | 最终渲染地址。         |
+| `isActive`      | `boolean`                               | `—`     | 是否命中当前路由。     |
+| `isExactActive` | `boolean`                               | `—`     | 是否精确命中当前路由。 |
+| `navigate`      | `(event?: MouseEvent) => Promise<void>` | `—`     | 执行导航。             |

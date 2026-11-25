@@ -1,6 +1,6 @@
 {
   "meta.title": "Link",
-  "meta.description": "Text link for internal and external navigation.",
+  "meta.description": "Link for plain URLs and in-app routes (via kit-location), with active state, navigation guards and custom rendering.",
   "props.href": "Destination.",
   "props.target": "Open target.",
   "props.variant": "Visual hierarchy.",
@@ -9,5 +9,16 @@
   "events.click": "Emitted on click.",
   "slots.default": "Link text.",
   "examples.BasicDemo": "Basic usage",
-  "examples.FeaturesDemo": "Muted and disabled"
+  "examples.FeaturesDemo": "Muted and disabled",
+  "props.to": "Route target; navigates through kit-location.",
+  "props.replace": "Use replace instead of push.",
+  "props.activeClass": "Class applied when the route is active.",
+  "props.exactActiveClass": "Class applied when the route matches exactly.",
+  "props.ariaCurrentValue": "aria-current value when the route matches exactly.",
+  "props.beforeNavigate": "Navigation guard; return false to cancel.",
+  "props.custom": "Renderless mode exposing href and state via slot.",
+  "slots.custom": "Custom renderer with href, active state and navigate.",
+  "examples.RouterDemo": "In-app routes",
+  "examples.GuardDemo": "Guard and disabled state",
+  "examples.RouterFeaturesDemo": "Replace, new tab and custom rendering"
 }

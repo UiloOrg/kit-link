@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-link",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Uilo base-vue 链接组件",
   "type": "module",
   "main": "./dist/index.js",
@@ -35,7 +35,8 @@
     "test:e2e": "playwright test"
   },
   "peerDependencies": {
-    "vue": "^3.5.0"
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.1",
@@ -58,7 +59,8 @@
     "vue": "3.5.13",
     "vue-tsc": "^2.2.0",
     "@vitest/browser": "2.1.9",
-    "playwright": "^1.65.1"
+    "playwright": "^1.65.1",
+    "vue-router": "^4.5.0"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec lint-staged"
@@ -78,6 +80,22 @@
   },
   "dependencies": {
     "@uilo/kit-tokens": "^0.1.1",
-    "@uilo/kit-style": "^0.1.0"
+    "@uilo/kit-style": "^0.1.0",
+    "@uilo/kit-location": "^0.1.1"
+  },
+  "peerDependenciesMeta": {
+    "vue-router": {
+      "optional": true
+    }
+  },
+  "uilo": {
+    "since": "0.1.0",
+    "examplesOrder": [
+      "BasicDemo",
+      "FeaturesDemo",
+      "RouterDemo",
+      "GuardDemo",
+      "RouterFeaturesDemo"
+    ]
   }
 }

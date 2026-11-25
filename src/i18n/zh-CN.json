@@ -1,3 +1,8 @@
 {
-  "examples.FeaturesDemo": "静音与禁用"
+  "meta.title": "链接",
+  "meta.description": "链接组件：支持普通地址与站内路由跳转（经 kit-location），带激活态、导航守卫与自定义渲染。",
+  "examples.FeaturesDemo": "静音与禁用",
+  "examples.RouterDemo": "路由跳转",
+  "examples.GuardDemo": "守卫与禁用",
+  "examples.RouterFeaturesDemo": "替换、新窗口与自定义"
 }
