@@ -6,7 +6,10 @@ export type LinkVariant = 'primary' | 'muted' | 'danger';
 
 /** 链接属性。 */
 export interface Props {
-  /** 跳转地址（普通链接）。 */
+  /**
+   * 链接地址；注入 `@uilo/kit-location` 时点击经 Location 导航（外链按策略打开），未注入时保持浏览器原生链接行为。
+   * @en Link URL; clicks navigate through `@uilo/kit-location` when injected (external links follow strategies), otherwise the anchor keeps native browser behavior.
+   */
   href?: string;
   /**
    * 路由目标；提供时经 `@uilo/kit-location` 导航并计算激活态。
@@ -19,8 +22,9 @@ export interface Props {
    */
   replace?: boolean;
   /**
-   * 打开方式。
+   * 打开方式；`_blank` 注入 Location 时经 `location.openExternal`，否则使用 `window.open`。
    * @default '_self'
+   * @en Open target; `_blank` uses `location.openExternal` when Location is injected, otherwise `window.open`.
    */
   target?: '_self' | '_blank';
   /**

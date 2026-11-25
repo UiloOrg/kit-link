@@ -1,8 +1,8 @@
 {
   "meta.title": "Link",
   "meta.description": "Link for plain URLs and in-app routes (via kit-location), with active state, navigation guards and custom rendering.",
-  "props.href": "Destination.",
-  "props.target": "Open target.",
+  "props.href": "Link URL; clicks navigate through `@uilo/kit-location` when injected (external links follow strategies), otherwise the anchor keeps native browser behavior.",
+  "props.target": "Open target; `_blank` uses `location.openExternal` when Location is injected, otherwise `window.open`.",
   "props.variant": "Visual hierarchy.",
   "props.underline": "Whether underlined.",
   "props.disabled": "Whether disabled.",
