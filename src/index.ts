@@ -4,5 +4,5 @@ export type {
   Expose as LinkExpose,
   Props as LinkProps,
   Slots as LinkSlots,
-} from './link.types';
-export type { LinkVariant } from './link.types';
+} from './ULink.vue';
+export type { LinkVariant } from './ULink.vue';

@@ -2,7 +2,7 @@
 
 [English](https://github.com/UiloOrg/kit-link/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
 
 链接组件：支持普通地址与站内路由跳转（经 kit-location），带激活态、导航守卫与自定义渲染。
 
