@@ -1,6 +1,4 @@
 <script lang="ts">
-import type { RouteLocationRaw } from 'vue-router';
-
 /** 链接视觉层级。 */
 export type LinkVariant = 'primary' | 'muted' | 'danger';
 
@@ -119,6 +117,8 @@ export interface Expose {
 <script setup lang="ts">
 import { LOCATION_KEY, createLocation, type Location, type LocationLike } from '@uilo/kit-location';
 import { computed, inject, onBeforeUnmount, ref, shallowRef } from 'vue';
+
+import type { RouteLocationRaw } from 'vue-router';
 
 const props = withDefaults(defineProps<Props>(), {
   href: '',
