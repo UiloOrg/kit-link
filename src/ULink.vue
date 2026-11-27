@@ -1,5 +1,8 @@
 <script lang="ts">
-/** 链接视觉层级。 */
+/**
+ * 链接视觉层级。
+ * @en Link visual hierarchy.
+ */
 export type LinkVariant = 'primary' | 'muted' | 'danger';
 
 /** 链接属性。 */
@@ -81,15 +84,30 @@ export interface Emits {
   click: [event: MouseEvent];
 }
 
-/** 自定义渲染插槽参数。 */
+/**
+ * 自定义渲染插槽参数。
+ * @en Custom render slot params.
+ */
 export interface CustomSlotProps {
-  /** 最终渲染地址。 */
+  /**
+   * 最终渲染地址。
+   * @en Final rendered URL.
+   */
   href: string | undefined;
-  /** 是否命中当前路由。 */
+  /**
+   * 是否命中当前路由。
+   * @en Whether it matches the current route.
+   */
   isActive: boolean;
-  /** 是否精确命中当前路由。 */
+  /**
+   * 是否精确命中当前路由。
+   * @en Whether it exactly matches the current route.
+   */
   isExactActive: boolean;
-  /** 执行导航。 */
+  /**
+   * 执行导航。
+   * @en Navigate.
+   */
   navigate: (event?: MouseEvent) => Promise<void>;
 }
 

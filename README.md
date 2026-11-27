@@ -9,6 +9,7 @@ Link for plain URLs and in-app routes (via kit-location), with active state, nav
 - Category：Basic
 - Since：0.1.0
 - Repository：[UiloOrg/kit-link](https://github.com/UiloOrg/kit-link)
+- Documentation：[uilo.dev/components/link](https://uilo.dev/components/link)
 
 ## Install
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-link
 ```
 
 ## Usage
+
+```ts
+import { ULink } from '@uilo/kit-link';
+```
+
+## Examples
+
+### Basic usage
 
 ```vue
 <script setup lang="ts">
@@ -28,13 +37,291 @@ import { ULink } from '@uilo/kit-link';
 </template>
 ```
 
-## Examples
+### Muted and disabled
 
-- `BasicDemo.en-US.vue`: Basic usage
-- `FeaturesDemo.en-US.vue`: Muted and disabled
-- `RouterDemo.en-US.vue`: In-app routes
-- `GuardDemo.en-US.vue`: Guard and disabled state
-- `RouterFeaturesDemo.en-US.vue`: Replace, new tab and custom rendering
+```vue
+<script setup lang="ts">
+import { ULink } from '@uilo/kit-link';
+</script>
+
+<template>
+  <div class="link-features">
+    <section class="demo-item">
+      <h3 class="demo-item__title">Link</h3>
+      <ULink
+        href="https://example.com"
+        target="_blank"
+        rel="noopener"
+        variant="secondary"
+        underline
+      >
+        External link (underlined)
+      </ULink>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Disabled</h3>
+      <ULink href="#link-features" disabled>Disabled link</ULink>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.link-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uilo-space-4);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
+
+### In-app routes
+
+```vue
+<script setup lang="ts">
+import { LOCATION_KEY, createLocation, createRouterStrategy } from '@uilo/kit-location';
+import { provide } from 'vue';
+import { createMemoryHistory, createRouter } from 'vue-router';
+
+import { ULink } from '@uilo/kit-link';
+
+const Page = { render: () => null };
+const router = createRouter({
+  history: createMemoryHistory(),
+  routes: [
+    { path: '/', component: Page },
+    { path: '/apps', component: Page },
+    { path: '/settings', component: Page },
+  ],
+});
+
+provide(
+  LOCATION_KEY,
+  createLocation({ throttle: false, strategies: [createRouterStrategy({ router })] }),
+);
+</script>
+
+<template>
+  <div class="example-row">
+    <section class="demo-item">
+      <h3 class="demo-item__title">Basic router link</h3>
+      <ULink :to="'/apps'">Apps</ULink>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Muted style</h3>
+      <ULink :to="'/settings'" variant="muted" underline>Settings</ULink>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.example-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-4);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
+
+### Guard and disabled state
+
+```vue
+<script setup lang="ts">
+import { LOCATION_KEY, createLocation, createRouterStrategy } from '@uilo/kit-location';
+import { provide, ref } from 'vue';
+import { createMemoryHistory, createRouter } from 'vue-router';
+
+import { ULink } from '@uilo/kit-link';
+
+const Page = { render: () => null };
+const router = createRouter({
+  history: createMemoryHistory(),
+  routes: [
+    { path: '/', component: Page },
+    { path: '/apps', component: Page },
+  ],
+});
+
+provide(
+  LOCATION_KEY,
+  createLocation({
+    throttle: false,
+    openExternal: () => undefined,
+    strategies: [createRouterStrategy({ router })],
+  }),
+);
+
+const allowed = ref(false);
+const beforeNavigate = (): boolean => allowed.value;
+</script>
+
+<template>
+  <div class="example-stack">
+    <section class="demo-item">
+      <h3 class="demo-item__title">Router Link</h3>
+      <ULink :to="'/apps'" :before-navigate="beforeNavigate">
+        Guarded (currently {{ allowed ? 'allowed' : 'blocked' }})
+      </ULink>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Disabled</h3>
+      <ULink :to="'/apps'" disabled>Disabled</ULink>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Link</h3>
+      <ULink href="https://example.com">External link</ULink>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.example-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--uilo-space-3);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
+
+### Replace, new tab and custom rendering
+
+```vue
+<script setup lang="ts">
+import { LOCATION_KEY, createLocation, createRouterStrategy } from '@uilo/kit-location';
+import { provide } from 'vue';
+import { createMemoryHistory, createRouter } from 'vue-router';
+
+import { ULink } from '@uilo/kit-link';
+
+const Page = { render: () => null };
+const router = createRouter({
+  history: createMemoryHistory(),
+  routes: [
+    { path: '/', component: Page },
+    { path: '/apps', component: Page },
+  ],
+});
+
+provide(
+  LOCATION_KEY,
+  createLocation({
+    throttle: false,
+    openExternal: () => undefined,
+    strategies: [createRouterStrategy({ router })],
+  }),
+);
+</script>
+
+<template>
+  <div class="link-router-features">
+    <section class="demo-item">
+      <h3 class="demo-item__title">Router Link</h3>
+      <ULink
+        to="/"
+        replace
+        active-class="is-current"
+        exact-active-class="is-current-exact"
+        aria-current-value="page"
+      >
+        Home (replace)
+      </ULink>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Link</h3>
+      <ULink href="https://example.com" target="_blank" rel="noopener noreferrer">
+        External link
+      </ULink>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Disabled</h3>
+      <ULink href="#link-router-features" disabled>Disabled link</ULink>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Link 2</h3>
+      <ULink v-slot="{ href, isActive, navigate }" href="#link-router-features" custom>
+        <a :href="href" class="link-router-features__custom" @click.prevent="navigate($event)">
+          Custom render ({{ isActive ? 'active' : 'inactive' }})
+        </a>
+      </ULink>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.link-router-features {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-4);
+}
+
+.link-router-features__custom {
+  color: var(--uilo-color-action-primary);
+  text-decoration: underline;
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
 
 ## API
 
@@ -82,7 +369,7 @@ import { ULink } from '@uilo/kit-link';
 
 #### `LinkVariant`
 
-链接视觉层级。
+Link visual hierarchy.
 
 ```ts
 'primary' | 'muted' | 'danger';
@@ -90,11 +377,11 @@ import { ULink } from '@uilo/kit-link';
 
 #### `CustomSlotProps`
 
-自定义渲染插槽参数。
+Custom render slot params.
 
-| Field           | Type                                    | Default | Description            |
-| --------------- | --------------------------------------- | ------- | ---------------------- |
-| `href`          | `string \| undefined`                   | `—`     | 最终渲染地址。         |
-| `isActive`      | `boolean`                               | `—`     | 是否命中当前路由。     |
-| `isExactActive` | `boolean`                               | `—`     | 是否精确命中当前路由。 |
-| `navigate`      | `(event?: MouseEvent) => Promise<void>` | `—`     | 执行导航。             |
+| Field           | Type                                    | Default | Description                                   |
+| --------------- | --------------------------------------- | ------- | --------------------------------------------- |
+| `href`          | `string \| undefined`                   | `—`     | Final rendered URL.                           |
+| `isActive`      | `boolean`                               | `—`     | Whether it matches the current route.         |
+| `isExactActive` | `boolean`                               | `—`     | Whether it exactly matches the current route. |
+| `navigate`      | `(event?: MouseEvent) => Promise<void>` | `—`     | Navigate.                                     |

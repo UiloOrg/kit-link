@@ -9,6 +9,7 @@
 - 分类：基础
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-link](https://github.com/UiloOrg/kit-link)
+- 文档：[uilo.dev/zh-CN/components/link](https://uilo.dev/zh-CN/components/link)
 
 ## 安装
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-link
 ```
 
 ## 使用
+
+```ts
+import { ULink } from '@uilo/kit-link';
+```
+
+## 示例
+
+### 基础用法
 
 ```vue
 <script setup lang="ts">
@@ -28,13 +37,289 @@ import { ULink } from '@uilo/kit-link';
 </template>
 ```
 
-## 示例
+### 静音与禁用
 
-- `BasicDemo.vue`：基础用法
-- `FeaturesDemo.vue`：静音与禁用
-- `RouterDemo.vue`：路由跳转
-- `GuardDemo.vue`：守卫与禁用
-- `RouterFeaturesDemo.vue`：替换、新窗口与自定义
+```vue
+<script setup lang="ts">
+import { ULink } from '@uilo/kit-link';
+</script>
+
+<template>
+  <div class="link-features">
+    <section class="demo-item">
+      <h3 class="demo-item__title">次级链接</h3>
+      <ULink
+        href="https://example.com"
+        target="_blank"
+        rel="noopener"
+        variant="secondary"
+        underline
+      >
+        外部链接（带下划线）
+      </ULink>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">禁用状态</h3>
+      <ULink href="#link-features" disabled>禁用链接</ULink>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.link-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uilo-space-4);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
+
+### 路由跳转
+
+```vue
+<script setup lang="ts">
+import { LOCATION_KEY, createLocation, createRouterStrategy } from '@uilo/kit-location';
+import { provide } from 'vue';
+import { createMemoryHistory, createRouter } from 'vue-router';
+
+import { ULink } from '@uilo/kit-link';
+
+const Page = { render: () => null };
+const router = createRouter({
+  history: createMemoryHistory(),
+  routes: [
+    { path: '/', component: Page },
+    { path: '/apps', component: Page },
+    { path: '/settings', component: Page },
+  ],
+});
+
+provide(
+  LOCATION_KEY,
+  createLocation({ throttle: false, strategies: [createRouterStrategy({ router })] }),
+);
+</script>
+
+<template>
+  <div class="example-row">
+    <section class="demo-item">
+      <h3 class="demo-item__title">基础路由链接</h3>
+      <ULink :to="'/apps'">应用列表</ULink>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">弱化样式</h3>
+      <ULink :to="'/settings'" variant="muted" underline>设置</ULink>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.example-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-4);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
+
+### 守卫与禁用
+
+```vue
+<script setup lang="ts">
+import { LOCATION_KEY, createLocation, createRouterStrategy } from '@uilo/kit-location';
+import { provide, ref } from 'vue';
+import { createMemoryHistory, createRouter } from 'vue-router';
+
+import { ULink } from '@uilo/kit-link';
+
+const Page = { render: () => null };
+const router = createRouter({
+  history: createMemoryHistory(),
+  routes: [
+    { path: '/', component: Page },
+    { path: '/apps', component: Page },
+  ],
+});
+
+provide(
+  LOCATION_KEY,
+  createLocation({
+    throttle: false,
+    openExternal: () => undefined,
+    strategies: [createRouterStrategy({ router })],
+  }),
+);
+
+const allowed = ref(false);
+const beforeNavigate = (): boolean => allowed.value;
+</script>
+
+<template>
+  <div class="example-stack">
+    <section class="demo-item">
+      <h3 class="demo-item__title">守卫拦截</h3>
+      <ULink :to="'/apps'" :before-navigate="beforeNavigate">
+        受守卫保护（当前{{ allowed ? '允许' : '阻止' }}）
+      </ULink>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">禁用状态</h3>
+      <ULink :to="'/apps'" disabled>已禁用</ULink>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">外部链接</h3>
+      <ULink href="https://example.com">外部链接</ULink>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.example-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--uilo-space-3);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
+
+### 替换、新窗口与自定义
+
+```vue
+<script setup lang="ts">
+import { LOCATION_KEY, createLocation, createRouterStrategy } from '@uilo/kit-location';
+import { provide } from 'vue';
+import { createMemoryHistory, createRouter } from 'vue-router';
+
+import { ULink } from '@uilo/kit-link';
+
+const Page = { render: () => null };
+const router = createRouter({
+  history: createMemoryHistory(),
+  routes: [
+    { path: '/', component: Page },
+    { path: '/apps', component: Page },
+  ],
+});
+
+provide(
+  LOCATION_KEY,
+  createLocation({
+    throttle: false,
+    openExternal: () => undefined,
+    strategies: [createRouterStrategy({ router })],
+  }),
+);
+</script>
+
+<template>
+  <div class="link-router-features">
+    <section class="demo-item">
+      <h3 class="demo-item__title">首页（replace）</h3>
+      <ULink
+        to="/"
+        replace
+        active-class="is-current"
+        exact-active-class="is-current-exact"
+        aria-current-value="page"
+      >
+        首页（replace）
+      </ULink>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">外部链接</h3>
+      <ULink href="https://example.com" target="_blank" rel="noopener noreferrer"> 外部链接 </ULink>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">禁用状态</h3>
+      <ULink href="#link-router-features" disabled>禁用链接</ULink>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">链接样式</h3>
+      <ULink v-slot="{ href, isActive, navigate }" href="#link-router-features" custom>
+        <a :href="href" class="link-router-features__custom" @click.prevent="navigate($event)">
+          自定义渲染（{{ isActive ? '激活' : '未激活' }}）
+        </a>
+      </ULink>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.link-router-features {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-4);
+}
+
+.link-router-features__custom {
+  color: var(--uilo-color-action-primary);
+  text-decoration: underline;
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
 
 ## API
 
