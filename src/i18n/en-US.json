@@ -5,7 +5,7 @@
   "props.to": "Route target; navigates through `@uilo/kit-location` and computes active state.",
   "props.replace": "Use replace instead of push.",
   "props.target": "Open target; `_blank` always goes through `location.openExternal`.",
-  "props.variant": "Visual hierarchy.",
+  "props.variant": "Visual hierarchy: primary | muted | success | warning | info | danger.",
   "props.underline": "Underline mode; `true` means always and `false` means hover.",
   "props.rel": "Link rel attribute; defaults to noopener noreferrer for _blank.",
   "props.disabled": "Whether disabled.",

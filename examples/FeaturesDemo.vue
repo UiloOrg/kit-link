@@ -5,14 +5,19 @@ import { ULink } from '@uilo/kit-link';
 <template>
   <div class="link-features">
     <section class="demo-item">
-      <h3 class="demo-item__title">次级链接</h3>
-      <ULink
-        href="https://example.com"
-        target="_blank"
-        rel="noopener"
-        variant="secondary"
-        underline
-      >
+      <h3 class="demo-item__title">语义色</h3>
+      <div class="link-features__row">
+        <ULink href="#link-features" variant="primary">主要</ULink>
+        <ULink href="#link-features" variant="muted">次要</ULink>
+        <ULink href="#link-features" variant="success">成功</ULink>
+        <ULink href="#link-features" variant="warning">警告</ULink>
+        <ULink href="#link-features" variant="info">信息</ULink>
+        <ULink href="#link-features" variant="danger">危险</ULink>
+      </div>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">外部链接</h3>
+      <ULink href="https://example.com" target="_blank" rel="noopener" underline>
         外部链接（带下划线）
       </ULink>
     </section>

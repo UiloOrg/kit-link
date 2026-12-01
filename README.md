@@ -47,14 +47,19 @@ import { ULink } from '@uilo/kit-link';
 <template>
   <div class="link-features">
     <section class="demo-item">
-      <h3 class="demo-item__title">Link</h3>
-      <ULink
-        href="https://example.com"
-        target="_blank"
-        rel="noopener"
-        variant="secondary"
-        underline
-      >
+      <h3 class="demo-item__title">Semantic colors</h3>
+      <div class="link-features__row">
+        <ULink href="#link-features" variant="primary">Primary</ULink>
+        <ULink href="#link-features" variant="muted">Muted</ULink>
+        <ULink href="#link-features" variant="success">Success</ULink>
+        <ULink href="#link-features" variant="warning">Warning</ULink>
+        <ULink href="#link-features" variant="info">Info</ULink>
+        <ULink href="#link-features" variant="danger">Danger</ULink>
+      </div>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">External link</h3>
+      <ULink href="https://example.com" target="_blank" rel="noopener" underline>
         External link (underlined)
       </ULink>
     </section>
@@ -349,7 +354,7 @@ provide(
 | `to?`               | `RouteLocationRaw`                                                                                    | `—`                 | Route target; navigates through `@uilo/kit-location` and computes active state.                                                 |
 | `replace?`          | `boolean`                                                                                             | `false`             | Use replace instead of push.                                                                                                    |
 | `target?`           | `'_self' \| '_blank'`                                                                                 | `'_self'`           | Open target; `_blank` always goes through `location.openExternal`.                                                              |
-| `variant?`          | `LinkVariant`                                                                                         | `'primary'`         | Visual hierarchy.                                                                                                               |
+| `variant?`          | `LinkVariant`                                                                                         | `'primary'`         | Visual hierarchy: primary \| muted \| success \| warning \| info \| danger.                                                     |
 | `underline?`        | `boolean \| 'always' \| 'hover' \| 'never'`                                                           | `false`             | Underline mode; `true` means always and `false` means hover.                                                                    |
 | `rel?`              | `string`                                                                                              | `—`                 | Link rel attribute; defaults to noopener noreferrer for _blank.                                                                 |
 | `disabled?`         | `boolean`                                                                                             | `false`             | Whether disabled.                                                                                                               |
@@ -388,7 +393,7 @@ provide(
 Link visual hierarchy.
 
 ```ts
-'primary' | 'muted' | 'danger';
+'primary' | 'muted' | 'success' | 'warning' | 'info' | 'danger';
 ```
 
 #### `CustomSlotProps`

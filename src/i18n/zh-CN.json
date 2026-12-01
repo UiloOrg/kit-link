@@ -5,7 +5,7 @@
   "props.to": "路由目标；提供时经 `@uilo/kit-location` 导航并计算激活态。",
   "props.replace": "路由跳转使用 replace。",
   "props.target": "打开方式；`_blank` 统一经 `location.openExternal`。",
-  "props.variant": "视觉层级。",
+  "props.variant": "视觉层级：primary | muted | success | warning | info | danger。",
   "props.underline": "下划线模式；`true` 等价 `always`，`false` 等价 `hover`。",
   "props.rel": "链接的 rel 属性；不传时 target=_blank 自动使用 noopener noreferrer。",
   "props.disabled": "是否禁用。",

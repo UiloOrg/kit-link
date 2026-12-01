@@ -3,7 +3,7 @@
  * 链接视觉层级。
  * @en Link visual hierarchy.
  */
-export type LinkVariant = 'primary' | 'muted' | 'danger';
+export type LinkVariant = 'primary' | 'muted' | 'success' | 'warning' | 'info' | 'danger';
 
 /** 链接属性。 */
 export interface Props {
@@ -300,6 +300,18 @@ defineExpose({ root: linkEl, focus });
 
 .u-link--muted {
   color: var(--uilo-color-text-secondary);
+}
+
+.u-link--success {
+  color: var(--uilo-color-state-success);
+}
+
+.u-link--warning {
+  color: var(--uilo-color-state-warning);
+}
+
+.u-link--info {
+  color: var(--uilo-color-state-info);
 }
 
 .u-link--danger {

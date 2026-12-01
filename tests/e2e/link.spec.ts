@@ -15,7 +15,11 @@ test('link：链接、下划线模式、禁用与路由行为', async ({ page },
   await captureStep(page, testInfo, '01-basic');
 
   const features = page.locator('#features');
-  await expect(features.locator('.u-link')).toHaveCount(5);
+  await expect(features.locator('.u-link')).toHaveCount(11);
+  await expect(features.getByRole('link', { name: '成功' })).toHaveClass(/u-link--success/);
+  await expect(features.getByRole('link', { name: '警告' })).toHaveClass(/u-link--warning/);
+  await expect(features.getByRole('link', { name: '信息' })).toHaveClass(/u-link--info/);
+  await expect(features.getByRole('link', { name: '危险' })).toHaveClass(/u-link--danger/);
   await expect(features.getByRole('link', { name: '始终' })).toHaveClass(/is-underline/);
   await expect(features.getByRole('link', { name: '悬停' })).not.toHaveClass(/is-underline/);
   await expect(features.getByRole('link', { name: '从不' })).toHaveClass(/is-underline-never/);

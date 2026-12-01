@@ -108,6 +108,13 @@ describe('ULink', () => {
     );
   });
 
+  it('渲染语义色变体', () => {
+    for (const variant of ['muted', 'success', 'warning', 'info', 'danger'] as const) {
+      const wrapper = mount(ULink, { props: { href: '#', variant } });
+      expect(wrapper.classes()).toContain(`u-link--${variant}`);
+    }
+  });
+
   it('to 由 Location 解析为 href', () => {
     const router = createTestRouter();
     const wrapper = mountLink(router);

@@ -5,14 +5,19 @@ import { ULink } from '@uilo/kit-link';
 <template>
   <div class="link-features">
     <section class="demo-item">
-      <h3 class="demo-item__title">Link</h3>
-      <ULink
-        href="https://example.com"
-        target="_blank"
-        rel="noopener"
-        variant="secondary"
-        underline
-      >
+      <h3 class="demo-item__title">Semantic colors</h3>
+      <div class="link-features__row">
+        <ULink href="#link-features" variant="primary">Primary</ULink>
+        <ULink href="#link-features" variant="muted">Muted</ULink>
+        <ULink href="#link-features" variant="success">Success</ULink>
+        <ULink href="#link-features" variant="warning">Warning</ULink>
+        <ULink href="#link-features" variant="info">Info</ULink>
+        <ULink href="#link-features" variant="danger">Danger</ULink>
+      </div>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">External link</h3>
+      <ULink href="https://example.com" target="_blank" rel="noopener" underline>
         External link (underlined)
       </ULink>
     </section>
