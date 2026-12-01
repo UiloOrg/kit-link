@@ -17,6 +17,14 @@ import { ULink } from '@uilo/kit-link';
       </ULink>
     </section>
     <section class="demo-item">
+      <h3 class="demo-item__title">下划线模式</h3>
+      <div class="link-features__row">
+        <ULink href="#link-features" underline="always">始终</ULink>
+        <ULink href="#link-features" underline="hover">悬停</ULink>
+        <ULink href="#link-features" underline="never">从不</ULink>
+      </div>
+    </section>
+    <section class="demo-item">
       <h3 class="demo-item__title">禁用状态</h3>
       <ULink href="#link-features" disabled>禁用链接</ULink>
     </section>
@@ -28,6 +36,12 @@ import { ULink } from '@uilo/kit-link';
   display: flex;
   flex-wrap: wrap;
   gap: var(--uilo-space-4);
+}
+
+.link-features__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uilo-space-3);
 }
 
 .demo-item {

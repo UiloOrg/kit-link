@@ -17,6 +17,14 @@ import { ULink } from '@uilo/kit-link';
       </ULink>
     </section>
     <section class="demo-item">
+      <h3 class="demo-item__title">Underline modes</h3>
+      <div class="link-features__row">
+        <ULink href="#link-features" underline="always">Always</ULink>
+        <ULink href="#link-features" underline="hover">Hover</ULink>
+        <ULink href="#link-features" underline="never">Never</ULink>
+      </div>
+    </section>
+    <section class="demo-item">
       <h3 class="demo-item__title">Disabled</h3>
       <ULink href="#link-features" disabled>Disabled link</ULink>
     </section>
@@ -28,6 +36,12 @@ import { ULink } from '@uilo/kit-link';
   display: flex;
   flex-wrap: wrap;
   gap: var(--uilo-space-4);
+}
+
+.link-features__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uilo-space-3);
 }
 
 .demo-item {

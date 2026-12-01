@@ -37,7 +37,7 @@ import { ULink } from '@uilo/kit-link';
 </template>
 ```
 
-### Muted and disabled
+### Underline modes and disabled
 
 ```vue
 <script setup lang="ts">
@@ -59,6 +59,14 @@ import { ULink } from '@uilo/kit-link';
       </ULink>
     </section>
     <section class="demo-item">
+      <h3 class="demo-item__title">Underline modes</h3>
+      <div class="link-features__row">
+        <ULink href="#link-features" underline="always">Always</ULink>
+        <ULink href="#link-features" underline="hover">Hover</ULink>
+        <ULink href="#link-features" underline="never">Never</ULink>
+      </div>
+    </section>
+    <section class="demo-item">
       <h3 class="demo-item__title">Disabled</h3>
       <ULink href="#link-features" disabled>Disabled link</ULink>
     </section>
@@ -70,6 +78,12 @@ import { ULink } from '@uilo/kit-link';
   display: flex;
   flex-wrap: wrap;
   gap: var(--uilo-space-4);
+}
+
+.link-features__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uilo-space-3);
 }
 
 .demo-item {
@@ -284,10 +298,12 @@ provide(
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">Link 2</h3>
-      <ULink v-slot="{ href, isActive, navigate }" href="#link-router-features" custom>
-        <a :href="href" class="link-router-features__custom" @click.prevent="navigate($event)">
-          Custom render ({{ isActive ? 'active' : 'inactive' }})
-        </a>
+      <ULink href="#link-router-features" custom>
+        <template #custom="{ href, isActive, navigate }">
+          <a :href="href" class="link-router-features__custom" @click.prevent="navigate($event)">
+            Custom render ({{ isActive ? 'active' : 'inactive' }})
+          </a>
+        </template>
       </ULink>
     </section>
   </div>
@@ -327,21 +343,21 @@ provide(
 
 ### Props
 
-| Prop                | Type                                                                                                  | Default             | Description                                                                                                                                                        |
-| ------------------- | ----------------------------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `href?`             | `string`                                                                                              | `—`                 | Link URL; clicks always navigate through `@uilo/kit-location` (external links follow strategies); a built-in default instance is used when the host provides none. |
-| `to?`               | `RouteLocationRaw`                                                                                    | `—`                 | Route target; navigates through kit-location.                                                                                                                      |
-| `replace?`          | `boolean`                                                                                             | `false`             | Use replace instead of push.                                                                                                                                       |
-| `target?`           | `'_self' \| '_blank'`                                                                                 | `'_self'`           | Open target; `_blank` always goes through `location.openExternal` (the default instance uses `window.open`).                                                       |
-| `variant?`          | `LinkVariant`                                                                                         | `'primary'`         | Visual hierarchy.                                                                                                                                                  |
-| `underline?`        | `boolean`                                                                                             | `false`             | Whether underlined.                                                                                                                                                |
-| `rel?`              | `string`                                                                                              | `—`                 | Link rel attribute; defaults to noopener noreferrer for _blank.                                                                                                    |
-| `disabled?`         | `boolean`                                                                                             | `false`             | Whether disabled.                                                                                                                                                  |
-| `activeClass?`      | `string`                                                                                              | `'is-active'`       | Class applied when the route is active.                                                                                                                            |
-| `exactActiveClass?` | `string`                                                                                              | `'is-exact-active'` | Class applied when the route matches exactly.                                                                                                                      |
-| `ariaCurrentValue?` | `'page' \| 'step' \| 'location' \| 'date' \| 'time' \| 'true' \| 'false'`                             | `'page'`            | aria-current value when the route matches exactly.                                                                                                                 |
-| `beforeNavigate?`   | `(     to: RouteLocationRaw \| undefined,     event?: MouseEvent,   ) => boolean \| Promise<boolean>` | `—`                 | Navigation guard; return false to cancel.                                                                                                                          |
-| `custom?`           | `boolean`                                                                                             | `false`             | Renderless mode exposing href and state via slot.                                                                                                                  |
+| Prop                | Type                                                                                                  | Default             | Description                                                                                                                     |
+| ------------------- | ----------------------------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `href?`             | `string`                                                                                              | `—`                 | Link URL; clicks always navigate through `@uilo/kit-location`; a built-in default instance is used when the host provides none. |
+| `to?`               | `RouteLocationRaw`                                                                                    | `—`                 | Route target; navigates through `@uilo/kit-location` and computes active state.                                                 |
+| `replace?`          | `boolean`                                                                                             | `false`             | Use replace instead of push.                                                                                                    |
+| `target?`           | `'_self' \| '_blank'`                                                                                 | `'_self'`           | Open target; `_blank` always goes through `location.openExternal`.                                                              |
+| `variant?`          | `LinkVariant`                                                                                         | `'primary'`         | Visual hierarchy.                                                                                                               |
+| `underline?`        | `boolean \| 'always' \| 'hover' \| 'never'`                                                           | `false`             | Underline mode; `true` means always and `false` means hover.                                                                    |
+| `rel?`              | `string`                                                                                              | `—`                 | Link rel attribute; defaults to noopener noreferrer for _blank.                                                                 |
+| `disabled?`         | `boolean`                                                                                             | `false`             | Whether disabled.                                                                                                               |
+| `activeClass?`      | `string`                                                                                              | `'is-active'`       | Class applied when the route is active.                                                                                         |
+| `exactActiveClass?` | `string`                                                                                              | `'is-exact-active'` | Class applied when the route matches exactly.                                                                                   |
+| `ariaCurrentValue?` | `'page' \| 'step' \| 'location' \| 'date' \| 'time' \| 'true' \| 'false'`                             | `'page'`            | aria-current value when the route matches exactly.                                                                              |
+| `beforeNavigate?`   | `(     to: RouteLocationRaw \| undefined,     event?: MouseEvent,   ) => boolean \| Promise<boolean>` | `—`                 | Navigation guard; return false to cancel.                                                                                       |
+| `custom?`           | `boolean`                                                                                             | `false`             | Renderless mode exposing href and state via slot.                                                                               |
 
 ### Events
 
@@ -361,8 +377,8 @@ provide(
 | Slot         | Payload | Description                                           |
 | ------------ | ------- | ----------------------------------------------------- |
 | `default`    | —       | Link text.                                            |
-| `icon`       | —       | —                                                     |
-| `icon-right` | —       | —                                                     |
+| `icon`       | —       | Leading icon.                                         |
+| `icon-right` | —       | Trailing icon.                                        |
 | `custom`     | —       | Custom renderer with href, active state and navigate. |
 
 ### Type definitions

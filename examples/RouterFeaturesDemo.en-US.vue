@@ -50,10 +50,12 @@ provide(
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">Link 2</h3>
-      <ULink v-slot="{ href, isActive, navigate }" href="#link-router-features" custom>
-        <a :href="href" class="link-router-features__custom" @click.prevent="navigate($event)">
-          Custom render ({{ isActive ? 'active' : 'inactive' }})
-        </a>
+      <ULink href="#link-router-features" custom>
+        <template #custom="{ href, isActive, navigate }">
+          <a :href="href" class="link-router-features__custom" @click.prevent="navigate($event)">
+            Custom render ({{ isActive ? 'active' : 'inactive' }})
+          </a>
+        </template>
       </ULink>
     </section>
   </div>

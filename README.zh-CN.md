@@ -37,7 +37,7 @@ import { ULink } from '@uilo/kit-link';
 </template>
 ```
 
-### 静音与禁用
+### 下划线模式与禁用
 
 ```vue
 <script setup lang="ts">
@@ -59,6 +59,14 @@ import { ULink } from '@uilo/kit-link';
       </ULink>
     </section>
     <section class="demo-item">
+      <h3 class="demo-item__title">下划线模式</h3>
+      <div class="link-features__row">
+        <ULink href="#link-features" underline="always">始终</ULink>
+        <ULink href="#link-features" underline="hover">悬停</ULink>
+        <ULink href="#link-features" underline="never">从不</ULink>
+      </div>
+    </section>
+    <section class="demo-item">
       <h3 class="demo-item__title">禁用状态</h3>
       <ULink href="#link-features" disabled>禁用链接</ULink>
     </section>
@@ -70,6 +78,12 @@ import { ULink } from '@uilo/kit-link';
   display: flex;
   flex-wrap: wrap;
   gap: var(--uilo-space-4);
+}
+
+.link-features__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uilo-space-3);
 }
 
 .demo-item {
@@ -282,10 +296,12 @@ provide(
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">链接样式</h3>
-      <ULink v-slot="{ href, isActive, navigate }" href="#link-router-features" custom>
-        <a :href="href" class="link-router-features__custom" @click.prevent="navigate($event)">
-          自定义渲染（{{ isActive ? '激活' : '未激活' }}）
-        </a>
+      <ULink href="#link-router-features" custom>
+        <template #custom="{ href, isActive, navigate }">
+          <a :href="href" class="link-router-features__custom" @click.prevent="navigate($event)">
+            自定义渲染（{{ isActive ? '激活' : '未激活' }}）
+          </a>
+        </template>
       </ULink>
     </section>
   </div>
@@ -332,7 +348,7 @@ provide(
 | `replace?`          | `boolean`                                                                                             | `false`             | 路由跳转使用 replace。                                                                                                     |
 | `target?`           | `'_self' \| '_blank'`                                                                                 | `'_self'`           | 打开方式；`_blank` 统一经 `location.openExternal`（默认实例使用 `window.open`）。                                          |
 | `variant?`          | `LinkVariant`                                                                                         | `'primary'`         | 视觉层级。                                                                                                                 |
-| `underline?`        | `boolean`                                                                                             | `false`             | 是否显示下划线。                                                                                                           |
+| `underline?`        | `boolean \| 'always' \| 'hover' \| 'never'`                                                           | `false`             | 下划线模式；`true` 等价 `always`，`false` 等价 `hover`。                                                                   |
 | `rel?`              | `string`                                                                                              | `—`                 | 链接的 rel 属性；不传时 target=_blank 自动使用 noopener noreferrer。                                                       |
 | `disabled?`         | `boolean`                                                                                             | `false`             | 是否禁用。                                                                                                                 |
 | `activeClass?`      | `string`                                                                                              | `'is-active'`       | 路由命中的类名。                                                                                                           |

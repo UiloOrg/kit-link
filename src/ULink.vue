@@ -34,10 +34,11 @@ export interface Props {
    */
   variant?: LinkVariant;
   /**
-   * 是否显示下划线。
+   * 下划线模式；`true` 等价 `always`，`false` 等价 `hover`。
    * @default false
+   * @en Underline mode; `true` means always and `false` means hover.
    */
-  underline?: boolean;
+  underline?: boolean | 'always' | 'hover' | 'never';
   /**
    * 链接的 rel 属性；不传时 target=_blank 自动使用 noopener noreferrer。
    * @en Link rel attribute; defaults to noopener noreferrer for _blank.
@@ -187,7 +188,8 @@ const classes = computed(() => [
   'u-link',
   `u-link--${props.variant}`,
   {
-    'is-underline': props.underline,
+    'is-underline': props.underline === true || props.underline === 'always',
+    'is-underline-never': props.underline === 'never',
     'is-disabled': props.disabled,
     [props.activeClass]: isActive.value,
     [props.exactActiveClass]: isExactActive.value,
@@ -284,6 +286,11 @@ defineExpose({ root: linkEl, focus });
 
 .u-link.is-underline {
   text-decoration: underline;
+}
+
+.u-link.is-underline-never,
+.u-link.is-underline-never:hover {
+  text-decoration: none;
 }
 
 .u-link__icon {

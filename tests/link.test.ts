@@ -92,6 +92,22 @@ describe('ULink', () => {
     expect(wrapper.text()).toContain('文档');
   });
 
+  it('支持三态下划线并兼容布尔值', () => {
+    expect(mount(ULink, { props: { href: '#' } }).classes()).not.toContain('is-underline');
+    expect(mount(ULink, { props: { href: '#', underline: true } }).classes()).toContain(
+      'is-underline',
+    );
+    expect(mount(ULink, { props: { href: '#', underline: 'always' } }).classes()).toContain(
+      'is-underline',
+    );
+    expect(mount(ULink, { props: { href: '#', underline: 'hover' } }).classes()).not.toContain(
+      'is-underline',
+    );
+    expect(mount(ULink, { props: { href: '#', underline: 'never' } }).classes()).toContain(
+      'is-underline-never',
+    );
+  });
+
   it('to 由 Location 解析为 href', () => {
     const router = createTestRouter();
     const wrapper = mountLink(router);
