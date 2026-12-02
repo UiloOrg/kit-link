@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as ULink } from './ULink.vue';
 export type {
   Emits as LinkEmits,

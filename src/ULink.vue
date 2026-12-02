@@ -134,12 +134,13 @@ export interface Expose {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps } from '@uilo/kit-config';
 import { LOCATION_KEY, createLocation, type Location, type LocationLike } from '@uilo/kit-location';
 import { computed, inject, onBeforeUnmount, ref, shallowRef } from 'vue';
 
 import type { RouteLocationRaw } from 'vue-router';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   href: '',
   to: undefined,
   replace: false,
@@ -155,6 +156,7 @@ const props = withDefaults(defineProps<Props>(), {
   custom: false,
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('ULink', rawProps);
 defineSlots<Slots>();
 
 const location = inject(LOCATION_KEY, null) ?? createLocation();
