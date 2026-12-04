@@ -4,7 +4,7 @@ import {
   createLocation,
   createRouterStrategy,
   type Location,
-} from '@uilo/kit-location';
+} from '@uilo/kit-navigation';
 import { flushPromises, mount } from '@vue/test-utils';
 import { h, type Plugin } from 'vue';
 import { createMemoryHistory, createRouter, type RouteLocationRaw, type Router } from 'vue-router';

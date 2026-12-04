@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LOCATION_KEY, createLocation, createRouterStrategy } from '@uilo/kit-location';
+import { LOCATION_KEY, createLocation, createRouterStrategy } from '@uilo/kit-navigation';
 import { provide, ref } from 'vue';
 import { createMemoryHistory, createRouter } from 'vue-router';
 

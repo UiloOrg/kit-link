@@ -4,7 +4,7 @@
 
 > 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
 
-链接组件：支持普通地址与站内路由跳转（经 kit-location），带激活态、导航守卫与自定义渲染。
+链接组件：支持普通地址与站内路由跳转（经 kit-navigation），带激活态、导航守卫与自定义渲染。
 
 - 分类：基础
 - 起始版本：0.1.0
@@ -112,7 +112,7 @@ import { ULink } from '@uilo/kit-link';
 
 ```vue
 <script setup lang="ts">
-import { LOCATION_KEY, createLocation, createRouterStrategy } from '@uilo/kit-location';
+import { LOCATION_KEY, createLocation, createRouterStrategy } from '@uilo/kit-navigation';
 import { provide } from 'vue';
 import { createMemoryHistory, createRouter } from 'vue-router';
 
@@ -176,7 +176,7 @@ provide(
 
 ```vue
 <script setup lang="ts">
-import { LOCATION_KEY, createLocation, createRouterStrategy } from '@uilo/kit-location';
+import { LOCATION_KEY, createLocation, createRouterStrategy } from '@uilo/kit-navigation';
 import { provide, ref } from 'vue';
 import { createMemoryHistory, createRouter } from 'vue-router';
 
@@ -252,7 +252,7 @@ const beforeNavigate = (): boolean => allowed.value;
 
 ```vue
 <script setup lang="ts">
-import { LOCATION_KEY, createLocation, createRouterStrategy } from '@uilo/kit-location';
+import { LOCATION_KEY, createLocation, createRouterStrategy } from '@uilo/kit-navigation';
 import { provide } from 'vue';
 import { createMemoryHistory, createRouter } from 'vue-router';
 
@@ -346,21 +346,21 @@ provide(
 
 ### 属性
 
-| 属性                | 类型                                                                                                  | 默认值              | 说明                                                                                                                       |
-| ------------------- | ----------------------------------------------------------------------------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `href?`             | `string`                                                                                              | `''`                | 链接地址；点击统一经 `@uilo/kit-location` 导航（外链按策略打开）；宿主未提供 Location 时使用内置默认配置（等价原生跳转）。 |
-| `to?`               | `RouteLocationRaw`                                                                                    | `—`                 | 路由目标；提供时经 `@uilo/kit-location` 导航并计算激活态。                                                                 |
-| `replace?`          | `boolean`                                                                                             | `false`             | 路由跳转使用 replace。                                                                                                     |
-| `target?`           | `'_self' \| '_blank'`                                                                                 | `'_self'`           | 打开方式；`_blank` 统一经 `location.openExternal`（默认实例使用 `window.open`）。                                          |
-| `variant?`          | `LinkVariant`                                                                                         | `'primary'`         | 视觉层级。                                                                                                                 |
-| `underline?`        | `boolean \| 'always' \| 'hover' \| 'never'`                                                           | `false`             | 下划线模式；`true` 等价 `always`，`false` 等价 `hover`。                                                                   |
-| `rel?`              | `string`                                                                                              | `—`                 | 链接的 rel 属性；不传时 target=_blank 自动使用 noopener noreferrer。                                                       |
-| `disabled?`         | `boolean`                                                                                             | `false`             | 是否禁用。                                                                                                                 |
-| `activeClass?`      | `string`                                                                                              | `'is-active'`       | 路由命中的类名。                                                                                                           |
-| `exactActiveClass?` | `string`                                                                                              | `'is-exact-active'` | 路由精确命中的类名。                                                                                                       |
-| `ariaCurrentValue?` | `'page' \| 'step' \| 'location' \| 'date' \| 'time' \| 'true' \| 'false'`                             | `'page'`            | 精确命中时 aria-current 的值。                                                                                             |
-| `beforeNavigate?`   | `(     to: RouteLocationRaw \| undefined,     event?: MouseEvent,   ) => boolean \| Promise<boolean>` | `—`                 | 导航守卫；返回 false 取消跳转。                                                                                            |
-| `custom?`           | `boolean`                                                                                             | `false`             | 自定义渲染模式，通过插槽暴露 href 与状态。                                                                                 |
+| 属性                | 类型                                                                                                  | 默认值              | 说明                                                                                                                         |
+| ------------------- | ----------------------------------------------------------------------------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `href?`             | `string`                                                                                              | `''`                | 链接地址；点击统一经 `@uilo/kit-navigation` 导航（外链按策略打开）；宿主未提供 Location 时使用内置默认配置（等价原生跳转）。 |
+| `to?`               | `RouteLocationRaw`                                                                                    | `—`                 | 路由目标；提供时经 `@uilo/kit-navigation` 导航并计算激活态。                                                                 |
+| `replace?`          | `boolean`                                                                                             | `false`             | 路由跳转使用 replace。                                                                                                       |
+| `target?`           | `'_self' \| '_blank'`                                                                                 | `'_self'`           | 打开方式；`_blank` 统一经 `location.openExternal`（默认实例使用 `window.open`）。                                            |
+| `variant?`          | `LinkVariant`                                                                                         | `'primary'`         | 视觉层级。                                                                                                                   |
+| `underline?`        | `boolean \| 'always' \| 'hover' \| 'never'`                                                           | `false`             | 下划线模式；`true` 等价 `always`，`false` 等价 `hover`。                                                                     |
+| `rel?`              | `string`                                                                                              | `—`                 | 链接的 rel 属性；不传时 target=_blank 自动使用 noopener noreferrer。                                                         |
+| `disabled?`         | `boolean`                                                                                             | `false`             | 是否禁用。                                                                                                                   |
+| `activeClass?`      | `string`                                                                                              | `'is-active'`       | 路由命中的类名。                                                                                                             |
+| `exactActiveClass?` | `string`                                                                                              | `'is-exact-active'` | 路由精确命中的类名。                                                                                                         |
+| `ariaCurrentValue?` | `'page' \| 'step' \| 'location' \| 'date' \| 'time' \| 'true' \| 'false'`                             | `'page'`            | 精确命中时 aria-current 的值。                                                                                               |
+| `beforeNavigate?`   | `(     to: RouteLocationRaw \| undefined,     event?: MouseEvent,   ) => boolean \| Promise<boolean>` | `—`                 | 导航守卫；返回 false 取消跳转。                                                                                              |
+| `custom?`           | `boolean`                                                                                             | `false`             | 自定义渲染模式，通过插槽暴露 href 与状态。                                                                                   |
 
 ### 事件
 

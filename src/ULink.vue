@@ -8,13 +8,13 @@ export type LinkVariant = 'primary' | 'muted' | 'success' | 'warning' | 'info' |
 /** 链接属性。 */
 export interface Props {
   /**
-   * 链接地址；点击统一经 `@uilo/kit-location` 导航（外链按策略打开）；宿主未提供 Location 时使用内置默认配置（等价原生跳转）。
-   * @en Link URL; clicks always navigate through `@uilo/kit-location` (external links follow strategies); a built-in default instance is used when the host provides none.
+   * 链接地址；点击统一经 `@uilo/kit-navigation` 导航（外链按策略打开）；宿主未提供 Location 时使用内置默认配置（等价原生跳转）。
+   * @en Link URL; clicks always navigate through `@uilo/kit-navigation` (external links follow strategies); a built-in default instance is used when the host provides none.
    */
   href?: string;
   /**
-   * 路由目标；提供时经 `@uilo/kit-location` 导航并计算激活态。
-   * @en Route target; navigates through `@uilo/kit-location` and computes active state.
+   * 路由目标；提供时经 `@uilo/kit-navigation` 导航并计算激活态。
+   * @en Route target; navigates through `@uilo/kit-navigation` and computes active state.
    */
   to?: RouteLocationRaw;
   /**
@@ -135,7 +135,12 @@ export interface Expose {
 
 <script setup lang="ts">
 import { useComponentProps } from '@uilo/kit-config';
-import { LOCATION_KEY, createLocation, type Location, type LocationLike } from '@uilo/kit-location';
+import {
+  LOCATION_KEY,
+  createLocation,
+  type Location,
+  type LocationLike,
+} from '@uilo/kit-navigation';
 import { computed, inject, onBeforeUnmount, ref, shallowRef } from 'vue';
 
 import type { RouteLocationRaw } from 'vue-router';

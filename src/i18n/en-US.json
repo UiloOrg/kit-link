@@ -1,8 +1,8 @@
 {
   "meta.title": "Link",
-  "meta.description": "Link for plain URLs and in-app routes (via kit-location), with active state, navigation guards and custom rendering.",
-  "props.href": "Link URL; clicks always navigate through `@uilo/kit-location`; a built-in default instance is used when the host provides none.",
-  "props.to": "Route target; navigates through `@uilo/kit-location` and computes active state.",
+  "meta.description": "Link for plain URLs and in-app routes (via kit-navigation), with active state, navigation guards and custom rendering.",
+  "props.href": "Link URL; clicks always navigate through `@uilo/kit-navigation`; a built-in default instance is used when the host provides none.",
+  "props.to": "Route target; navigates through `@uilo/kit-navigation` and computes active state.",
   "props.replace": "Use replace instead of push.",
   "props.target": "Open target; `_blank` always goes through `location.openExternal`.",
   "props.variant": "Visual hierarchy: primary | muted | success | warning | info | danger.",

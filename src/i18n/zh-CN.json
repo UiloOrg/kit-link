@@ -1,8 +1,8 @@
 {
   "meta.title": "链接",
-  "meta.description": "链接组件：支持普通地址与站内路由跳转（经 kit-location），带激活态、导航守卫与自定义渲染。",
-  "props.href": "链接地址；点击统一经 `@uilo/kit-location` 导航；宿主未提供 Location 时使用内置默认配置。",
-  "props.to": "路由目标；提供时经 `@uilo/kit-location` 导航并计算激活态。",
+  "meta.description": "链接组件：支持普通地址与站内路由跳转（经 kit-navigation），带激活态、导航守卫与自定义渲染。",
+  "props.href": "链接地址；点击统一经 `@uilo/kit-navigation` 导航；宿主未提供 Location 时使用内置默认配置。",
+  "props.to": "路由目标；提供时经 `@uilo/kit-navigation` 导航并计算激活态。",
   "props.replace": "路由跳转使用 replace。",
   "props.target": "打开方式；`_blank` 统一经 `location.openExternal`。",
   "props.variant": "视觉层级：primary | muted | success | warning | info | danger。",
