@@ -287,8 +287,16 @@ defineExpose({ root: linkEl, focus });
   cursor: pointer;
 }
 
-.u-link:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .u-link:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (pointer: coarse) {
+  .u-link {
+    min-height: max(var(--uilo-size-20), var(--uilo-control-height-touch-min));
+  }
 }
 
 .u-link.is-underline {
@@ -331,10 +339,5 @@ defineExpose({ root: linkEl, focus });
   cursor: not-allowed;
   text-decoration: none;
   user-select: none;
-}
-
-.u-link:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
 }
 </style>
