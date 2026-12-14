@@ -16,7 +16,7 @@
 - 分类：基础
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-link](https://github.com/UiloOrg/kit-link)
-- 文档：[uilo.dev/zh-CN/components/link](https://uilo.dev/zh-CN/components/link)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/link](https://uiloorg.github.io/kit/zh-CN/components/link)
 
 ## 安装
 
