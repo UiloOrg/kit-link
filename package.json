@@ -92,22 +92,5 @@
     "vue-router": {
       "optional": true
     }
-  },
-  "uilo": {
-    "since": "0.1.0",
-    "examplesOrder": [
-      "BasicDemo",
-      "FeaturesDemo",
-      "RouterDemo",
-      "GuardDemo",
-      "RouterFeaturesDemo"
-    ],
-    "name": "ULink",
-    "readmeBanner": {
-      "light": "./assets/uilo-kit-lockup.svg",
-      "dark": "./assets/uilo-kit-lockup-dark.svg",
-      "alt": "Uilo Kit",
-      "width": 168
-    }
   }
 }
