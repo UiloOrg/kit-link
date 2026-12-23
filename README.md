@@ -9,8 +9,6 @@
 
 English | [简体中文](https://github.com/UiloOrg/kit-link/blob/main/README.zh-CN.md)
 
-> Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
-
 Link for plain URLs and in-app routes (via kit-navigation), with active state, navigation guards and custom rendering.
 
 - Category: Basic
