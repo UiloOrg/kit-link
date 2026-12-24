@@ -12,7 +12,6 @@
 链接组件：支持普通地址与站内路由跳转（经 kit-navigation），带激活态、导航守卫与自定义渲染。
 
 - 分类：基础
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-link](https://github.com/UiloOrg/kit-link)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/link](https://uiloorg.github.io/kit/zh-CN/components/link)
 

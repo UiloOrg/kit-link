@@ -12,7 +12,6 @@ English | [简体中文](https://github.com/UiloOrg/kit-link/blob/main/README.zh
 Link for plain URLs and in-app routes (via kit-navigation), with active state, navigation guards and custom rendering.
 
 - Category: Basic
-- Since: 0.1.0
 - Repository: [UiloOrg/kit-link](https://github.com/UiloOrg/kit-link)
 - Documentation: [uiloorg.github.io/kit/components/link](https://uiloorg.github.io/kit/components/link)
 
