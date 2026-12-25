@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-link",
   "version": "1.0.0",
-  "description": "Uilo base-vue 链接组件",
+  "description": "Link component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
